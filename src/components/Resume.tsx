@@ -78,13 +78,13 @@ export default function Resume() {
           </div>
         </div>
 
-        {/* Full-Width Resume Viewer */}
+        {/* Full-Width Resume Viewer (Desktop only) */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="w-full"
+          className="w-full hidden md:block"
         >
           <motion.p
             initial={{ opacity: 0 }}
@@ -107,6 +107,27 @@ export default function Resume() {
             {/* Gradient fade at bottom */}
             <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-t from-neutral-950/80 to-transparent pointer-events-none opacity-100 transition-opacity duration-300 group-hover:opacity-0" />
           </div>
+        </motion.div>
+
+        {/* View & Download Resume Button (Mobile only) */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="w-full block md:hidden mt-8 text-center"
+        >
+          <a
+            href="/resume.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-3 px-8 py-5 border border-white/20 rounded-full text-base font-semibold bg-white text-black hover:bg-neutral-200 transition-colors w-full sm:w-auto"
+          >
+            <span>View & Download PDF Resume</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
         </motion.div>
 
       </div>

@@ -25,12 +25,12 @@ export default function Projects() {
   return (
     <section className="py-32 px-4 sm:px-8 md:px-24" id="projects">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">
           <motion.h2 
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="text-5xl md:text-7xl font-light tracking-tight"
+            className="text-4xl sm:text-5xl md:text-7xl font-light tracking-tight"
           >
             Selected<br />
             <span className="font-serif italic text-neutral-400">Works</span>
@@ -39,7 +39,7 @@ export default function Projects() {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="text-neutral-500 uppercase tracking-widest text-sm max-w-xs text-right"
+            className="text-neutral-500 uppercase tracking-widest text-xs sm:text-sm max-w-xs text-left md:text-right"
           >
             A showcase of my recent projects and experiments.
           </motion.p>

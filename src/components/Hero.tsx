@@ -10,14 +10,14 @@ export default function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="w-full max-w-7xl flex justify-between items-start mb-8 text-sm md:text-base uppercase tracking-widest text-neutral-400"
+        className="w-full max-w-7xl flex flex-col sm:flex-row justify-between items-start mb-8 text-sm md:text-base uppercase tracking-widest text-neutral-400 gap-6 sm:gap-0"
       >
         <div>
           <p>Introducing</p>
           <h1 className="text-white font-bold mt-1 text-2xl md:text-3xl">Ramakant Singh</h1>
         </div>
-        <div className="text-right max-w-xs">
-          <p className="lowercase normal-case font-serif italic text-neutral-300 text-lg md:text-xl">
+        <div className="text-left sm:text-right max-w-none sm:max-w-xs">
+          <p className="lowercase normal-case font-serif italic text-neutral-300 text-base md:text-lg lg:text-xl leading-relaxed">
             A 19-year-old Sales & Business Development Professional, Experienced in sales, operations, and growth-focused execution.
           </p>
         </div>
