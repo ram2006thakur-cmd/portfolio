@@ -1,8 +1,23 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { Copy, Check } from "lucide-react";
 
 export default function Contact() {
+  const [copied, setCopied] = useState(false);
+  const email = "ram2006thakur@gmail.com";
+
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error("Failed to copy!", err);
+    }
+  };
+
   return (
     <section className="bg-black text-white relative pt-32 pb-6 px-4 sm:px-8 md:px-24" id="contact">
       <div className="max-w-7xl mx-auto flex flex-col items-center">
@@ -86,12 +101,55 @@ export default function Contact() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 mb-32 text-sm sm:text-base font-medium text-white"
+          className="flex flex-wrap justify-center items-center gap-x-4 gap-y-4 mb-32 text-sm sm:text-base font-medium text-white"
         >
-          <a href="mailto:ram2006thakur@gmail.com" className="hover:text-neutral-400 transition-colors">
-            ram2006thakur@gmail.com
-          </a>
-          <span className="text-neutral-700 font-bold">•</span>
+          <div className="flex items-center gap-2">
+            <a href={`mailto:${email}`} className="hover:text-neutral-400 transition-colors">
+              {email}
+            </a>
+            <button
+              onClick={copyToClipboard}
+              className="p-2 hover:bg-white/10 rounded-full transition-colors relative group"
+              aria-label="Copy email to clipboard"
+            >
+              <AnimatePresence mode="wait">
+                {copied ? (
+                  <motion.div
+                    key="check"
+                    initial={{ scale: 0.5, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.5, opacity: 0 }}
+                  >
+                    <Check className="w-4 h-4 text-green-400" />
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="copy"
+                    initial={{ scale: 0.5, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.5, opacity: 0 }}
+                  >
+                    <Copy className="w-4 h-4 text-neutral-500 group-hover:text-white" />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {/* Tooltip */}
+              <AnimatePresence>
+                {copied && (
+                  <motion.span
+                    initial={{ opacity: 0, y: 10, x: "-50%" }}
+                    animate={{ opacity: 1, y: -30, x: "-50%" }}
+                    exit={{ opacity: 0, y: 10, x: "-50%" }}
+                    className="absolute left-1/2 -translate-x-1/2 px-2 py-1 bg-white text-black text-[10px] rounded font-bold uppercase tracking-tighter whitespace-nowrap pointer-events-none"
+                  >
+                    Copied!
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </button>
+          </div>
+          <span className="text-neutral-700 font-bold hidden sm:inline">•</span>
           <a href="tel:+918588852887" className="hover:text-neutral-400 transition-colors">
             +91 85888 52887
           </a>
